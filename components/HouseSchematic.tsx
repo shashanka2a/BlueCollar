@@ -20,7 +20,7 @@ const HouseSchematic: React.FC<HouseSchematicProps> = ({ section }) => {
     initial: { scale: 0.8, rotateY: -15, y: 50, opacity: 0 },
     intro: { scale: 1, rotateY: -15, y: 0, opacity: 1 },
     roofing: { scale: 0.9, rotateY: -10, y: 50, opacity: 1 },
-    hvac: { scale: 0.9, rotateY: 15, y: 50, opacity: 1 },
+    hvac: { scale: 1, rotateY: 30, y: 50, opacity: 1 }, // Increased rotation to show side
     plumbing: { scale: 1.1, rotateY: 0, y: 20, opacity: 1 },
     electrical: { scale: 1.1, rotateY: 0, y: 20, opacity: 1 },
     exterior: { scale: 0.85, rotateY: -5, y: -20, opacity: 1 },
@@ -110,7 +110,7 @@ const HouseSchematic: React.FC<HouseSchematicProps> = ({ section }) => {
 
         {/* --- HVAC UNIT --- */}
         <motion.div
-            className="absolute top-[220px] -right-[60px] w-[80px] h-[80px] bg-neutral-800 border border-neutral-600 rounded-sm transform-style-3d flex items-center justify-center"
+            className="absolute top-[220px] -right-[50px] w-[80px] h-[80px] bg-neutral-800 border border-neutral-600 rounded-sm transform-style-3d flex items-center justify-center z-50"
             animate={{
                 x: isHvacActive ? 20 : 0,
                 scale: isHvacActive ? 1.2 : 1,
@@ -122,21 +122,22 @@ const HouseSchematic: React.FC<HouseSchematicProps> = ({ section }) => {
              <div className="w-[60px] h-[60px] rounded-full border border-neutral-500 relative flex items-center justify-center overflow-hidden bg-black">
                 <motion.div 
                     className="w-full h-1 bg-neutral-500 absolute"
-                    animate={{ rotate: isHvacActive ? 360 : 0 }}
-                    transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }}
+                    animate={isHvacActive ? { rotate: 360 } : { rotate: 0 }}
+                    transition={isHvacActive ? { repeat: Infinity, duration: 0.6, ease: "linear" } : { duration: 0.5 }}
                 />
                  <motion.div 
                     className="w-full h-1 bg-neutral-500 absolute"
                     style={{ rotate: 90 }}
-                    animate={{ rotate: isHvacActive ? 450 : 90 }}
-                    transition={{ repeat: Infinity, duration: 0.5, ease: "linear" }}
+                    animate={isHvacActive ? { rotate: 450 } : { rotate: 90 }}
+                    transition={isHvacActive ? { repeat: Infinity, duration: 0.6, ease: "linear" } : { duration: 0.5 }}
                 />
              </div>
              {/* Cold Vapor */}
              {isHvacActive && (
                  <motion.div 
                     className="absolute -top-10 w-20 h-20 bg-blue-500/20 rounded-full blur-xl"
-                    animate={{ opacity: [0.5, 0.8, 0.5], scale: [1, 1.2, 1] }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0.6, 0.9, 0.6], scale: [1, 1.3, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                  />
              )}

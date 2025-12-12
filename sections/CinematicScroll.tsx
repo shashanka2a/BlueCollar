@@ -48,9 +48,9 @@ const CinematicScroll: React.FC = () => {
       >
         
         {/* --- LEFT: Content Stage --- */}
-        <div className="w-full md:w-5/12 h-full relative z-20 flex flex-col justify-center px-6 md:px-16 lg:px-24">
+        <div className="w-full md:w-1/2 h-full relative z-20 flex flex-col justify-center px-6 md:px-12 lg:px-20">
           
-          <div className="relative min-h-[400px]">
+          <div className="relative min-h-[400px] w-full max-w-2xl">
              {/* Animate text swaps */}
              <motion.div
                 key={activeSectionId}
@@ -66,7 +66,7 @@ const CinematicScroll: React.FC = () => {
                 </p>
 
                 {/* Headline */}
-                <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-[1.1] tracking-tight text-[#FAFAF9]">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-[#FAFAF9] text-balance">
                   {activeData.headline}
                 </h1>
 
@@ -107,7 +107,7 @@ const CinematicScroll: React.FC = () => {
         </div>
 
         {/* --- RIGHT: 3D Stage --- */}
-        <div className="absolute inset-0 md:static md:w-7/12 h-full flex items-center justify-center pointer-events-none md:pointer-events-auto">
+        <div className="absolute inset-0 md:static md:w-1/2 h-full flex items-center justify-center pointer-events-none md:pointer-events-auto">
           {/* Background Gradient Spot */}
           <div className="absolute inset-0 bg-radial-gradient from-blue-900/10 to-transparent opacity-50" />
           
